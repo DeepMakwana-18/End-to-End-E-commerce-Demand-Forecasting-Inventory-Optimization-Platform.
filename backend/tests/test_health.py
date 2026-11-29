@@ -25,7 +25,8 @@ async def test_authentication_required():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
         # Without token
         response = await ac.get("/api/v1/dashboard/kpis")
-    assert response.status_code == 401
+    # Without token, HTTPBearer rejects with 401 or 403
+    assert response.status_code in (401, 403)
 
 @pytest.mark.asyncio
 async def test_database_and_redis_connectivity(test_token):

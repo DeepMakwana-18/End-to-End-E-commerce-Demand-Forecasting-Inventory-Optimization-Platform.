@@ -14,6 +14,8 @@ os.environ.setdefault("CORS_ORIGINS", "http://localhost:3000,http://localhost:51
 @pytest_asyncio.fixture(scope="session", autouse=True)
 async def _ensure_db_schema():
     """Create database tables once per test session when Postgres is available."""
-    from app.database import init_db
+    from app.database import engine, init_db
 
     await init_db()
+    yield
+    await engine.dispose()
