@@ -1,6 +1,5 @@
 import pytest
 from httpx import AsyncClient, ASGITransport
-import asyncio
 
 from app.main import app
 from app.core.security import create_access_token

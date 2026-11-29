@@ -6,13 +6,12 @@ Falls back to sensible zeros when no data exists.
 
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func, extract
-from datetime import datetime, timedelta, timezone
+from sqlalchemy import select, func
+from datetime import timedelta
 
 from app.database import get_db
 from app.models import (
-    Product, Sale, Forecast, InventoryAlert, Inventory,
-    InventoryStatus, AlertSeverity,
+    Product, Sale, Forecast, InventoryStatus,
 )
 from app.schemas import KPIData, DashboardChartData, ChartDataPoint
 from app.dependencies import get_tenant_context
@@ -116,7 +115,6 @@ async def get_dashboard_charts(
     # ── Determine dataset anchor date from Forecasts table ──────────
     # Use MAX(forecast_date) where actual_demand IS NOT NULL so we anchor
     # to real data, not future predicted rows.
-    from sqlalchemy import text
     anchor_stmt = (
         select(func.max(Forecast.forecast_date))
         .where(Forecast.organization_id == org_id)

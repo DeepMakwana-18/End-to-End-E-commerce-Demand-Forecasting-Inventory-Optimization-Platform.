@@ -12,7 +12,7 @@ All queries are automatically scoped to the current organization (tenant isolati
 """
 
 from typing import Any, Generic, Optional, Sequence, TypeVar, Type
-from sqlalchemy import select, func, update as sa_update, delete as sa_delete
+from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 T = TypeVar("T")

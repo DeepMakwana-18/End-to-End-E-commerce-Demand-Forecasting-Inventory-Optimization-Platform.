@@ -1,7 +1,7 @@
 """Inventory repository — tenant-scoped inventory CRUD + health queries."""
 
-from typing import Optional, Sequence
-from sqlalchemy import select, func, case, desc
+from typing import Optional
+from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Inventory, Product, InventoryStatus

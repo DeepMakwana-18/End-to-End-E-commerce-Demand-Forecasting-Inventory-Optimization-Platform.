@@ -7,7 +7,7 @@ from typing import Optional
 from app.database import get_db
 from app.models import Product
 from app.schemas import ProductCreate, ProductUpdate, ProductResponse
-from app.dependencies import get_tenant_context, require_admin
+from app.dependencies import get_tenant_context
 from app.core.tenant import TenantContext
 from app.repositories.product_repo import ProductRepository
 from app.core.cache import cache_delete_pattern, make_cache_key

@@ -1,14 +1,13 @@
 """Reports API routes — DB-backed report management."""
 
-from fastapi import APIRouter, Depends, Query, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-from datetime import datetime, timezone
 
 from app.database import get_db
 from app.dependencies import get_tenant_context
 from app.core.tenant import TenantContext
 from app.models import Report
-from app.schemas import ReportResponse, ReportCreate
+from app.schemas import ReportCreate
 from app.core.base_repository import BaseRepository
 
 router = APIRouter(prefix="/reports", tags=["Reports"])

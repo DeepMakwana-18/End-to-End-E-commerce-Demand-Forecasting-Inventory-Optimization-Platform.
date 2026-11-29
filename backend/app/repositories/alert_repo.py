@@ -6,9 +6,9 @@ Phase 5E-C additions:
   - get_active_alerts(): extended with new Phase 5E-C fields
 """
 
-from typing import Optional, Sequence
+from typing import Optional
 from datetime import datetime, timezone
-from sqlalchemy import select, func, desc, update as sa_update, and_
+from sqlalchemy import select, func, desc, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import InventoryAlert, Product, AlertSeverity

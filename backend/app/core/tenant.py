@@ -5,7 +5,6 @@ and a FastAPI dependency that extracts it from the JWT.
 """
 
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass(frozen=True, slots=True)

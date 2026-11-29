@@ -3,8 +3,8 @@
 Enterprise-grade schemas with organization context, pagination, and typed responses.
 """
 
-from pydantic import BaseModel, EmailStr, Field, field_validator
-from typing import Optional, List, Any, Generic, TypeVar
+from pydantic import BaseModel, EmailStr, Field
+from typing import Optional, List, Any, TypeVar
 from datetime import datetime
 from app.models import UserRole, AlertSeverity, AlertType, InventoryStatus, SubscriptionTier
 

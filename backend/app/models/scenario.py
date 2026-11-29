@@ -17,7 +17,7 @@ import enum
 from datetime import datetime, timezone
 
 from sqlalchemy import (
-    BigInteger, Boolean, Column, DateTime, Enum as SQLEnum,
+    Boolean, Column, DateTime, Enum as SQLEnum,
     Float, ForeignKey, Index, Integer, JSON, String, Text,
 )
 from sqlalchemy.orm import relationship

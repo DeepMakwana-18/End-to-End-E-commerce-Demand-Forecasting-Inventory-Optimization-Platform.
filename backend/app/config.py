@@ -3,7 +3,6 @@ Titan Supply Chain AI — Enterprise Platform
 Backend Configuration Module
 """
 
-import os
 from pydantic_settings import BaseSettings
 from typing import List
 

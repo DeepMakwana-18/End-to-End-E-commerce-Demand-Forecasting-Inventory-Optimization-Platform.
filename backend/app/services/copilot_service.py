@@ -12,8 +12,6 @@ No hardcoded values — every number comes from a live DB query.
 from __future__ import annotations
 
 import logging
-import re
-from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -144,7 +142,6 @@ async def handle_executive_summary(db: AsyncSession, org_id: int) -> CopilotResp
     from app.repositories.anomaly_repository import AnomalyRepository
     from app.repositories.alert_repo import AlertRepository
     from app.repositories.inventory_repo import InventoryRepository
-    from app.services.ml_service import forecast_model
 
     mv_repo = ModelVersionRepository(db, org_id)
     anomaly_repo = AnomalyRepository(db, org_id)
@@ -746,7 +743,6 @@ async def handle_inventory(db: AsyncSession, org_id: int) -> CopilotResponse:
     repo = InventoryRepository(db, org_id)
     health = await repo.get_health_summary()
     reorder_items = await repo.get_reorder_items()
-    all_items = await repo.get_items_with_products(limit=5)
 
     total_skus = health.get("total_skus", 0)
     overall_health = health.get("overall_health", 0.0)
@@ -815,7 +811,6 @@ async def handle_inventory(db: AsyncSession, org_id: int) -> CopilotResponse:
 async def handle_scenario(db: AsyncSession, org_id: int, context: dict | None = None) -> CopilotResponse:
     """Fetch recent scenarios and their results."""
     from app.repositories.scenario_repository import ScenarioRepository, ScenarioResultRepository
-    from app.models.scenario import ScenarioStatus
 
     repo = ScenarioRepository(db, org_id)
     result_repo = ScenarioResultRepository(db, org_id)

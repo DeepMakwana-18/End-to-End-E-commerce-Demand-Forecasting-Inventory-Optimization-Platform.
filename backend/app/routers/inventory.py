@@ -60,7 +60,7 @@ async def get_reorder_recommendations(
     tenant: TenantContext = Depends(get_tenant_context),
 ):
     """Get products that need reordering with real product pricing."""
-    from sqlalchemy import select, func
+    from sqlalchemy import select
     from app.models import Product
 
     repo = InventoryRepository(db, tenant.org_id)
@@ -70,7 +70,6 @@ async def get_reorder_recommendations(
         return {"recommendations": [], "total": 0, "total_order_value": 0}
 
     # Fetch real product prices for the SKUs that need reordering
-    product_ids = [i["id"] for i in items if i.get("id")]  # inventory id
     # get_reorder_items returns inventory rows joined with product — re-query
     # product prices using SKU as the join key
     skus = [i["sku"] for i in items if i.get("sku")]

@@ -31,12 +31,11 @@ from app.schemas.scenario import (
     ScenarioResponse,
     ScenarioResultDetail,
     ScenarioResultSummary,
-    ScenarioRunResponse,
     ScenarioUpdate,
 )
 from app.services.scenario_service import ScenarioService
 from app.repositories.scenario_repository import ScenarioResultRepository
-from app.models.scenario import ScenarioStatus, ScenarioType
+from app.models.scenario import ScenarioStatus
 
 logger = logging.getLogger("titan.routers.scenarios")
 
@@ -283,7 +282,6 @@ async def explain_scenario(
     from app.repositories.scenario_repository import ScenarioRepository
     from app.repositories.forecast_repo import ModelVersionRepository
     from app.ml.scenario_engine import ScenarioEngine
-    from app.models.scenario import ScenarioStatus
 
     scenario_repo = ScenarioRepository(db, tenant.org_id)
     scenario = await scenario_repo.get_by_id(scenario_id)

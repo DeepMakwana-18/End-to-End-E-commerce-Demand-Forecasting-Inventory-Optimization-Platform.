@@ -27,9 +27,8 @@ from __future__ import annotations
 import logging
 import os
 import pickle
-from copy import deepcopy
-from datetime import datetime, timedelta
-from typing import Any, Optional
+from datetime import timedelta
+from typing import Any
 
 import numpy as np
 import pandas as pd

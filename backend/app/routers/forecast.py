@@ -3,15 +3,13 @@
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
-from datetime import datetime, timezone
-import io
 import pandas as pd
 
 from app.database import get_db
 from app.dependencies import get_tenant_context
 from app.core.tenant import TenantContext
 from app.services.ml_service import forecast_model
-from app.models import Forecast, ModelVersion
+from app.models import Forecast
 from app.repositories.forecast_repo import ForecastRepository, ModelVersionRepository
 
 router = APIRouter(prefix="/forecast", tags=["Forecasting"])
@@ -280,7 +278,7 @@ async def get_category_forecasts(
     CSV datasets), returns an org-level aggregate row.
     No hardcoded values are used in either path.
     """
-    from app.models import Forecast, Product
+    from app.models import Product
     from sqlalchemy import select, func
 
     org_id = tenant.org_id

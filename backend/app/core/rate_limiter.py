@@ -14,7 +14,7 @@ import logging
 import time
 from typing import Callable
 
-from fastapi import Depends, HTTPException, Request, status
+from fastapi import HTTPException, Request, status
 
 logger = logging.getLogger("titan.security.ratelimit")
 

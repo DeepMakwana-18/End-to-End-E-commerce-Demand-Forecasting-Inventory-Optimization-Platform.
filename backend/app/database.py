@@ -11,7 +11,6 @@ from app.config import settings
 import sys
 from sqlalchemy.pool import NullPool
 
-import sys
 import multiprocessing
 
 # Determine if running inside a Celery worker

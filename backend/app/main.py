@@ -40,7 +40,7 @@ if settings.SENTRY_DSN:
                 SqlalchemyIntegration(),
             ],
             environment=settings.APP_ENV,
-            release=f"titan@2.5.0",
+            release="titan@2.5.0",
             send_default_pii=False,
         )
         logger.info("✅ Sentry initialized (env=%s)", settings.APP_ENV)
@@ -204,8 +204,8 @@ async def titan_error_handler(request: Request, exc: TitanError):
 
 # ── Middleware Stack (order matters: first added = outermost) ───────
 
-from app.core.middleware import RequestContextMiddleware, LatencyMiddleware
-from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
+from app.core.middleware import RequestContextMiddleware, LatencyMiddleware  # noqa: E402
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware  # noqa: E402
 
 # Parse X-Forwarded-For headers from reverse proxies (Nginx)
 app.add_middleware(ProxyHeadersMiddleware, trusted_hosts="*")
@@ -226,8 +226,8 @@ app.add_middleware(
     expose_headers=["X-Request-ID", "X-Correlation-ID", "X-Response-Time"],
 )
 
-from fastapi.responses import Response
-from starlette.middleware.base import BaseHTTPMiddleware
+from fastapi.responses import Response  # noqa: E402
+from starlette.middleware.base import BaseHTTPMiddleware  # noqa: E402
 
 class CacheControlMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
@@ -243,11 +243,11 @@ app.add_middleware(CacheControlMiddleware)
 
 # ── Routers ─────────────────────────────────────────────────────────
 
-from app.routers import auth, dashboard, forecast, inventory, products, reports, upload, users, alerts, system
-from app.routers.scenarios import router as scenarios_router
-from app.routers.anomalies import router as anomalies_router
-from app.routers.copilot import router as copilot_router
-from app.websocket.routes import router as ws_router
+from app.routers import auth, dashboard, forecast, inventory, products, reports, upload, users, alerts, system  # noqa: E402
+from app.routers.scenarios import router as scenarios_router  # noqa: E402
+from app.routers.anomalies import router as anomalies_router  # noqa: E402
+from app.routers.copilot import router as copilot_router  # noqa: E402
+from app.websocket.routes import router as ws_router  # noqa: E402
 
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(dashboard.router, prefix="/api/v1")

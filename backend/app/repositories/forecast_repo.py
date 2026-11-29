@@ -1,8 +1,7 @@
 """Forecast repository — tenant-scoped forecast CRUD + aggregation."""
 
 from typing import Optional, Sequence
-from datetime import datetime, timedelta, timezone
-from sqlalchemy import select, func, desc
+from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Forecast, ModelVersion

@@ -224,7 +224,7 @@ class XGBoostForecastModel:
             "dataset_hash": hashlib.sha256(raw_bytes).hexdigest(),
         }
         
-        print(f"=== ML TRAINING COMPLETE ===")
+        print("=== ML TRAINING COMPLETE ===")
         print(f"  Accuracy: {self.metrics['accuracy']}%, RMSE: {self.metrics['rmse']}")
         print(f"  Seasonal amplitude: {self.seasonal_amplitude:.1f}")
         logger.info("Model trained (id=%d, source=%s). RMSE: %.2f, Accuracy: %.1f%%", 

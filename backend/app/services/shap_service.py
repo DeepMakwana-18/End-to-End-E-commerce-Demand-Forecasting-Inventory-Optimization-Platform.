@@ -180,7 +180,6 @@ class ShapService:
         X = pd.DataFrame(feature_vectors)[feature_names]
 
         try:
-            import shap
             sv_matrix = explainer.shap_values(X)
         except Exception as exc:
             logger.error("SHAP: shap_values computation failed: %s", exc)
@@ -282,7 +281,6 @@ class ShapService:
             background_X = _build_background(historical_data, feature_names)
             explainer, base_value = _get_or_build_explainer(model, background_X)
 
-            import shap
             X_baseline = pd.DataFrame(baseline_features)[feature_names]
             X_simulated = pd.DataFrame(simulated_features)[feature_names]
 

@@ -27,11 +27,6 @@ from app.repositories.forecast_repo import ModelVersionRepository
 from app.schemas.scenario import ScenarioCreate, ScenarioUpdate
 from app.ml.scenario_engine import (
     ScenarioEngine,
-    MARKETING_ELASTICITY,
-    PRICE_ELASTICITY,
-    _run_baseline,
-    _run_modified,
-    _compute_stockout_risk,
 )
 
 logger = logging.getLogger("titan.scenario")

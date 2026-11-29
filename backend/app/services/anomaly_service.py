@@ -158,7 +158,7 @@ def _run_rolling_detection(
 # ── Module-level Anomaly Explain Cache (Phase 5D) ─────────────────────
 # Key: (anomaly_id, model_version_tag)  Value: serialisable dict of AnomalyExplainResponse
 # Lives for the process lifetime. Evicted when max size reached (LRU).
-from collections import OrderedDict as _OrderedDict
+from collections import OrderedDict as _OrderedDict  # noqa: E402
 
 _EXPLAIN_CACHE: _OrderedDict = _OrderedDict()
 _EXPLAIN_CACHE_MAX = 128
@@ -666,7 +666,6 @@ class AnomalyService:
         fc_rows = list(fc_result.scalars().all())
 
         # ── 5. Aggregate by date (handles multiple products in org-level anomaly) ──
-        from collections import defaultdict as ddict
 
         by_date: dict[str, dict] = {}
         for row in fc_rows:
@@ -984,8 +983,7 @@ class AnomalyService:
         if lag_4_fallback:
             used_fallbacks.append("lag_4")
 
-        # Reconstruction quality
-        total_features = 5  # week, month, year, lag_1, lag_4
+        # Reconstruction quality (5 features: week, month, year, lag_1, lag_4)
         n_fallbacks = len(used_fallbacks)
         if n_fallbacks == 0:
             reconstruction_quality = "full"

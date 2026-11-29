@@ -8,7 +8,7 @@ from app.database import get_db
 from app.models import User, UserRole
 from app.schemas import UserResponse, UserCreate, UserUpdate
 from app.core.security import hash_password
-from app.dependencies import get_tenant_context, require_admin
+from app.dependencies import get_tenant_context
 from app.core.tenant import TenantContext
 from app.repositories.user_repo import UserRepository
 

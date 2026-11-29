@@ -1,7 +1,7 @@
 """Product repository — tenant-scoped product CRUD + analytics queries."""
 
-from typing import Optional, Sequence
-from sqlalchemy import select, func, case, desc
+from typing import Optional
+from sqlalchemy import select, func, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Product, Sale

@@ -6,7 +6,6 @@ and event publishing on completion.
 
 import logging
 import io
-import traceback
 from app.celery_app import celery
 from app.core.task_status import (
     set_task_status_sync,
@@ -400,6 +399,7 @@ def retrain_model_async(
         if upload_record_id is not None:
             try:
                 import asyncio as _asyncio
+                err_msg = str(exc)
                 async def _mark_upload_failed():
                     from app.database import async_session
                     from app.models import UploadedFile
@@ -407,7 +407,7 @@ def retrain_model_async(
                         rec = await _db.get(UploadedFile, upload_record_id)
                         if rec and rec.organization_id == org_id:
                             rec.status = "failed"
-                            rec.error_message = str(exc)
+                            rec.error_message = err_msg
                             await _db.commit()
                 _asyncio.run(_mark_upload_failed())
             except Exception:

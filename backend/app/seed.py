@@ -10,7 +10,7 @@ import os
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from app.database import engine, async_session, init_db
+from app.database import async_session, init_db
 from app.models import (
     Organization, Workspace, User, Product, Warehouse,
     Inventory, Sale, InventoryAlert, UserRole,
