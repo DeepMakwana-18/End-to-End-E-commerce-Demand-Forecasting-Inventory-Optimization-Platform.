@@ -17,10 +17,7 @@ import type {
   Report, UploadRecord, ModelVersion, ForecastPoint, Organization, User,
 } from '@/types';
 
-// Vercel hosts the SPA separately from the Render API in production. Keep the
-// relative default for local Docker Compose, and set VITE_API_URL to the full
-// Render API path (for example, https://titan-api.onrender.com/api/v1) on Vercel.
-const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/+$/, '') || '/api/v1';
+const API_BASE = '/api/v1';
 
 const api = axios.create({
   baseURL: API_BASE,
