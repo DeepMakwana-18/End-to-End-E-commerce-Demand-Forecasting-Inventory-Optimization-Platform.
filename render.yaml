@@ -13,8 +13,6 @@ services:
         value: production
       - key: APP_DEBUG
         value: "false"
-      - key: AUTO_SEED_DEMO_DATA
-        value: "true"
       - key: LOG_JSON
         value: "true"
       - key: LOG_LEVEL

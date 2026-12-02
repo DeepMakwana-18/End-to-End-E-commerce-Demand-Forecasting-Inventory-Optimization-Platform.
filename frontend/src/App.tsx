@@ -39,7 +39,6 @@ const queryClient = new QueryClient({
 
 // Lazy-loaded pages for code splitting
 const LoginPage       = lazy(() => import('@/pages/auth/LoginPage'));
-const LandingPage     = lazy(() => import('@/pages/LandingPage'));
 const DashboardPage   = lazy(() => import('@/pages/DashboardPage'));
 const ForecastPage    = lazy(() => import('@/pages/ForecastPage'));
 const ScenariosPage   = lazy(() => import('@/pages/ScenariosPage'));
@@ -157,7 +156,6 @@ function AppContent() {
 
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
           <Route path="/auth" element={<LoginPage />} />
           <Route path="/auth/register" element={<LoginPage />} />
 
@@ -184,7 +182,7 @@ function AppContent() {
             <Route path="admin/settings" element={<AppPage startupReady={startupReady} onReady={markStartupReady} onError={markStartupFailed}><SettingsPage /></AppPage>} />
           </Route>
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<Navigate to="/app" replace />} />
         </Routes>
       </Suspense>
     </>

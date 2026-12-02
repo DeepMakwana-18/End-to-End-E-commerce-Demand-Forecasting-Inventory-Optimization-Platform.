@@ -16,7 +16,6 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     APP_DEBUG: bool = True
     APP_PORT: int = 8000
-    AUTO_SEED_DEMO_DATA: bool = False
 
     # Database
     DATABASE_URL: str
