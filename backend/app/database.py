@@ -29,9 +29,16 @@ else:
     engine_kwargs["pool_size"] = 20
     engine_kwargs["max_overflow"] = 10
 
+# Render supplies Postgres connection strings as ``postgresql://...`` while
+# SQLAlchemy's async engine needs the asyncpg dialect explicitly. Local Docker
+# Compose already uses the async form, so leave it unchanged there.
+database_url = settings.DATABASE_URL
+if database_url.startswith("postgresql://"):
+    database_url = database_url.replace("postgresql://", "postgresql+asyncpg://", 1)
+
 # Create async engine
 engine = create_async_engine(
-    settings.DATABASE_URL,
+    database_url,
     **engine_kwargs
 )
 
