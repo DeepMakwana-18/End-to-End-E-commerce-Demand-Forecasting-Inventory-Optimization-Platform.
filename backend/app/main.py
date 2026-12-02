@@ -60,6 +60,10 @@ async def lifespan(app: FastAPI):
     try:
         await init_db()
         logger.info("✅ Database initialized successfully")
+        if settings.AUTO_SEED_DEMO_DATA:
+            from app.seed import seed
+            await seed()
+            logger.info("✅ Demo data initialization completed")
     except Exception as e:
         logger.warning("⚠️ Database initialization skipped: %s", str(e))
 
