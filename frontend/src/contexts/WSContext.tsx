@@ -68,7 +68,8 @@ export function WSProvider({ children }: { children: ReactNode }) {
 
   // ── Build WS URL ──────────────────────────────────────────────────
   const getWsUrl = useCallback((): string => {
-    // Explicit env override (set VITE_WS_URL=ws://host/ws in .env)
+    // Explicit cross-origin override for Vercel + Render deployments.
+    // Example: VITE_WS_URL=wss://titan-api.onrender.com/ws
     const envUrl = import.meta.env.VITE_WS_URL as string | undefined;
     if (envUrl) return `${envUrl}?token=${accessToken}`;
 
