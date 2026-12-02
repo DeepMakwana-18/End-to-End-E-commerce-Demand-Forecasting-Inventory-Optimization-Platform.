@@ -224,6 +224,10 @@ app.add_middleware(RequestContextMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
+    # Vercel's claimed and temporary deployment URLs are generated per release.
+    # Keep the explicit origin allowlist, while accepting only those Vercel host
+    # patterns for this browser-only frontend deployment.
+    allow_origin_regex=r"https://(?:[a-z0-9-]+\.vercel\.app|[a-z0-9-]+\.tmp\.now)",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
