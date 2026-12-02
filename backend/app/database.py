@@ -31,7 +31,7 @@ else:
 
 # Create async engine
 engine = create_async_engine(
-    settings.DATABASE_URL,
+    settings.DATABASE_URL.replace("postgresql://", "postgresql+asyncpg://", 1),
     **engine_kwargs
 )
 

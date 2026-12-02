@@ -68,7 +68,7 @@ api.interceptors.response.use(
 
       if (!refreshToken) {
         useAppStore.getState().logout();
-        window.location.href = '/login';
+        window.location.href = '/auth';
         return Promise.reject(error);
       }
 
