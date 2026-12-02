@@ -5,25 +5,7 @@
  * token refresh are handled automatically.
  */
 
-import axios from 'axios';
-import { useAppStore } from '@/stores/appStore';
-
-const API_BASE = '/api/v1';
-
-const api = axios.create({
-  baseURL: API_BASE,
-  timeout: 45000, // Copilot responses may take longer due to SHAP computation
-});
-
-// Attach JWT on every request
-api.interceptors.request.use((config) => {
-  const token = useAppStore.getState().accessToken;
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  config.headers['X-Request-ID'] = crypto.randomUUID?.() ?? `req-${Date.now()}`;
-  return config;
-});
+import api from '@/services/api';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -68,7 +50,9 @@ export const copilotApi = {
    * Send a message to the AI Analyst and receive a structured response.
    */
   chat: async (request: CopilotMessage): Promise<CopilotResponse> => {
-    const { data } = await api.post<CopilotResponse>('/copilot/chat', request);
+    const { data } = await api.post<CopilotResponse>('/copilot/chat', request, {
+      timeout: 15000,
+    });
     return data;
   },
 
