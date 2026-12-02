@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && node -e \"require('fs').mkdirSync('dist/landing',{recursive:true})\"",
+    "build:vercel": "npm run build && node scripts/prepare-vercel.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "generate-api-types": "npx openapi-typescript http://localhost:8001/openapi.json -o src/types/api.generated.ts"
