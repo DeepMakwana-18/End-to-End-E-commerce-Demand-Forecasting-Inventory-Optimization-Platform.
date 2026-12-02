@@ -9,6 +9,8 @@ Pipeline:
 from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from typing import Optional
+import json
+import logging
 
 from app.database import get_db
 from app.dependencies import get_tenant_context
@@ -18,6 +20,7 @@ from app.repositories.upload_repo import UploadRepository
 from app.services.schema_mapper import detect_columns, parse_headers
 
 router = APIRouter(prefix="/upload", tags=["Upload"])
+logger = logging.getLogger("titan.upload")
 
 
 # ---------------------------------------------------------------------------
@@ -145,12 +148,27 @@ async def upload_sales_data(
             detail="File does not appear to be a valid comma-separated CSV.",
         )
 
-    # Resolve column mapping — use user hints if provided, else auto-detect
-    resolved_date_col = date_column or None
-    resolved_demand_col = demand_column or None
+    # Honor the columns confirmed in the upload UI, including custom headers.
+    headers = parse_headers(first_line)
+    selected = {}
+    if mappings:
+        try:
+            selected = json.loads(mappings)
+            if not isinstance(selected, dict):
+                raise ValueError("Column mappings must be an object")
+        except (json.JSONDecodeError, ValueError):
+            raise HTTPException(status_code=422, detail="Invalid column mappings")
+
+    resolved_date_col = date_column or selected.get("transaction_date")
+    resolved_demand_col = demand_column or selected.get("quantity_sold")
+    for label, column in (("Date", resolved_date_col), ("Quantity", resolved_demand_col)):
+        if column and column not in headers:
+            raise HTTPException(
+                status_code=422,
+                detail=f"Selected {label} column {column!r} is not present in the CSV headers.",
+            )
 
     if not resolved_date_col or not resolved_demand_col:
-        headers = parse_headers(first_line)
         detection = detect_columns(headers)
         if not resolved_date_col:
             resolved_date_col = detection["date_column"]
@@ -183,6 +201,10 @@ async def upload_sales_data(
                 detail=upload_record.error_message,
             )
 
+    # Commit before dispatch so the worker can see and update this record.
+    upload_record.status = "queued"
+    await db.commit()
+
     # Dispatch retraining to Celery — non-blocking
     try:
         from app.tasks.retraining_tasks import retrain_model_async
@@ -199,14 +221,11 @@ async def upload_sales_data(
             }
         )
     except Exception as e:
+        logger.exception("Could not queue upload %s for organization %s", upload_record.id, tenant.org_id)
         upload_record.status = "failed"
         upload_record.error_message = f"Failed to queue retraining task: {e}"
-        await db.flush()
+        await db.commit()
         raise HTTPException(status_code=500, detail=f"Could not queue retraining: {e}")
-
-    upload_record.status = "queued"
-    await db.flush()
-    await db.refresh(upload_record)
 
     return {
         "id": upload_record.id,
